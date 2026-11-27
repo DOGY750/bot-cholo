@@ -38,7 +38,7 @@ h1 span{background:linear-gradient(90deg,var(--rojo),var(--magenta),var(--azul))
 .info b{color:var(--texto)}
 .sello{display:inline-block;margin-top:18px;background:#7c3aed;color:#fff;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px}
 .cholo{position:relative;justify-self:center}
-.cholo img{width:min(320px,70vw);height:auto;filter:drop-shadow(0 18px 30px rgba(120,60,20,.25));animation:flota 4s ease-in-out infinite}
+.cholo img{width:min(340px,72vw);height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.22));animation:flota 4s ease-in-out infinite;transform-origin:50% 80%}
 .cholo .burbuja{position:absolute;top:6%;right:-6%;background:var(--fondo2);border:2px solid var(--borde);border-radius:18px;padding:10px 14px;
   font-weight:800;box-shadow:var(--sombra);font-size:15px}
 @keyframes flota{50%{transform:translateY(-10px) rotate(-2deg)}}
@@ -59,6 +59,13 @@ h2{font-family:"Baloo 2",sans-serif;font-size:clamp(28px,4vw,40px);margin:0 0 8p
 .plan li:before{content:"✔";position:absolute;left:0;color:var(--verde);font-weight:800}
 .plan li.no{color:var(--sub)}.plan li.no:before{content:"–";color:var(--sub)}
 .plan.pro{border-color:var(--azul)}.plan.super{border-color:#7c3aed;position:relative}
+.plan .bp{margin-top:auto;padding-top:18px}
+.plan .bp a{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:16px;padding:12px 16px;border-radius:999px;color:#fff;
+  transition:transform .12s,box-shadow .12s}
+.plan .bp a:hover{transform:translateY(-2px)}
+.bp .b-free{background:var(--verde);box-shadow:0 5px 0 #0e7a41}.bp .b-pro{background:var(--azul);box-shadow:0 5px 0 #1d4ed8}
+.bp .b-super{background:#7c3aed;box-shadow:0 5px 0 #5b21b6}
+.plan .bp small{display:block;text-align:center;color:var(--sub);font-size:12.5px;margin-top:10px}
 .plan.super .tag{position:absolute;top:-13px;right:18px;background:#7c3aed;color:#fff;font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px}
 .pasos{counter-reset:p;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .paso{background:var(--fondo2);border:1px solid var(--borde);border-radius:18px;padding:22px 20px;box-shadow:var(--sombra)}
@@ -88,7 +95,7 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
     <div>
       <h1>El bot para tu <span>TikTok LIVE</span></h1>
       <p class="lema">Lee el chat con voz, reacciona a cada regalo con sonidos, teclas y videos, y llena tu directo de overlays, pedidos de música y minijuegos.</p>
-      <a class="btn" id="descargar" href="https://github.com/DOGY750/bot-cholo/releases/latest">
+      <a class="btn descargar-js" id="descargar" href="https://github.com/DOGY750/bot-cholo/releases/latest">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
         Descargar Bot Cholo
       </a>
@@ -118,12 +125,15 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
   <div class="planes">
     <div class="plan"><h3>FREE</h3><p class="q">Para empezar</p><ul>
       <li>Lectura del chat con voz</li><li>5 eventos y 5 stickers</li><li>1 kit · 2 usuarios especiales</li><li>Alertas de video, Tops y Objetivo</li>
-      <li class="no">Voz CHOLO</li><li class="no">Pedidos de música</li><li class="no">Minijuegos</li></ul></div>
+      <li class="no">Voz CHOLO</li><li class="no">Pedidos de música</li><li class="no">Minijuegos</li></ul>
+      <div class="bp"><a class="b-free descargar-js" href="https://github.com/DOGY750/bot-cholo/releases/latest">⬇ Descargar gratis</a><small>Gratis para siempre</small></div></div>
     <div class="plan pro"><h3>PRO</h3><p class="q">Para streamers activos</p><ul>
       <li>Eventos y stickers ilimitados</li><li>5 kits · usuarios especiales ilimitados</li><li>Voz CHOLO</li><li>Jarra, Fuegos, Cañón y Temporizador</li>
-      <li>Pedidos de música</li><li class="no">Minijuegos</li></ul></div>
+      <li>Pedidos de música</li><li class="no">Minijuegos</li></ul>
+      <div class="bp"><a class="b-pro descargar-js" href="https://github.com/DOGY750/bot-cholo/releases/latest">⬇ Empezar con PRO</a><small>Descarga e instala; actívalo desde «Suscripciones»</small></div></div>
     <div class="plan super"><span class="tag">Todo incluido</span><h3>SUPER</h3><p class="q">La experiencia completa</p><ul>
-      <li>Todo lo de PRO</li><li>Kits ilimitados</li><li>Minijuegos</li><li>Archivos de hasta 1 GB</li><li>Soporte prioritario</li></ul></div>
+      <li>Todo lo de PRO</li><li>Kits ilimitados</li><li>Minijuegos</li><li>Archivos de hasta 1 GB</li><li>Soporte prioritario</li></ul>
+      <div class="bp"><a class="b-super descargar-js" href="https://github.com/DOGY750/bot-cholo/releases/latest">⬇ Probar SUPER gratis</a><small>10 días gratis al instalarlo (cuentas nuevas)</small></div></div>
   </div>
 </div></section>
 
@@ -151,7 +161,7 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
 <div class="c final">
   <h2>¿Listo para darle vida a tu directo?</h2>
   <p class="sub2">Descárgalo gratis y prueba SUPER por 10 días.</p>
-  <a class="btn" id="descargar2" href="https://github.com/DOGY750/bot-cholo/releases/latest">
+  <a class="btn descargar-js" id="descargar2" href="https://github.com/DOGY750/bot-cholo/releases/latest">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
     Descargar Bot Cholo
   </a>
@@ -168,7 +178,7 @@ fetch("https://api.github.com/repos/DOGY750/bot-cholo/releases/latest", { header
     if (!j) return;
     var a = (j.assets || []).find(function (x) { return /\.exe$/i.test(x.name); });
     if (!a) return;
-    ["descargar", "descargar2"].forEach(function (id) { document.getElementById(id).href = a.browser_download_url; });
+    document.querySelectorAll(".descargar-js").forEach(function (el) { el.href = a.browser_download_url; });   // (todos los botones bajan el instalador)
     var v = String(j.tag_name || "").replace(/^v/i, ""), mb = Math.round(a.size / 1048576);
     var f = j.published_at ? new Date(j.published_at).toLocaleDateString("es-PE", { day: "numeric", month: "long", year: "numeric" }) : "";
     document.getElementById("info").innerHTML = "Versión <b>" + v + "</b> · " + mb + " MB · Windows 10 y 11 (64 bits) · gratis" + (f ? "<br>Publicada el " + f : "");
