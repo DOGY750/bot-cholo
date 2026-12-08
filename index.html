@@ -86,7 +86,7 @@ h2{font-family:"Baloo 2",sans-serif;font-size:clamp(28px,4vw,40px);margin:0 0 8p
 .caras button.sel{border-color:var(--rojo)}
 .caras img{width:58px;height:58px;object-fit:contain;display:block}
 /* planes */
-.planes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch;position:relative;z-index:2}
+.planes{display:grid;grid-template-columns:repeat(2,minmax(0,380px));justify-content:center;gap:18px;align-items:stretch;position:relative;z-index:2}
 .plan{background:var(--fondo2);border:2px solid var(--borde);border-radius:20px;padding:24px;box-shadow:var(--sombra);display:flex;flex-direction:column;transition:transform .2s}
 .plan:hover{transform:translateY(-6px)}
 .plan h3{font-family:"Baloo 2",sans-serif;font-size:28px;margin:0}
@@ -95,6 +95,7 @@ h2{font-family:"Baloo 2",sans-serif;font-size:clamp(28px,4vw,40px);margin:0 0 8p
 .plan li{padding:5px 0 5px 26px;position:relative}
 .plan li:before{content:"✔";position:absolute;left:0;color:var(--verde);font-weight:800}
 .plan li.no{color:var(--sub)}.plan li.no:before{content:"–";color:var(--sub)}
+.plan .precio{margin:6px 0 10px;font-size:15px;line-height:1.35}.plan .precio b{font-size:28px}.plan .precio small{opacity:.75;font-size:12.5px}
 .plan.pro{border-color:var(--azul)}.plan.super{border-color:#7c3aed;position:relative}
 .plan .bp{margin-top:auto;padding-top:18px}
 .plan .bp a{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:16px;padding:12px 16px;border-radius:999px;color:#fff;transition:transform .12s}
@@ -196,7 +197,7 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
 @media (max-width:860px){.mj-panel{grid-template-columns:1fr;text-align:center}.mj-iconos{justify-content:center}.mj-info ul{text-align:left;display:inline-block}.fx-rej{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.mj-tab{font-size:14px;padding:8px 13px}.fx-rej{grid-template-columns:1fr}}
 @media (max-width:860px){.heroe,.accion,.instala{grid-template-columns:1fr;text-align:center}.lema{margin-left:auto;margin-right:auto}.cholo{order:-1}
-  .accion h2,.accion .sub2{text-align:center}.vivo,.caras{justify-content:center}.rejilla,.planes{grid-template-columns:1fr 1fr}nav{display:none}
+  .accion h2,.accion .sub2{text-align:center}.vivo,.caras{justify-content:center}.rejilla{grid-template-columns:1fr 1fr}nav{display:none}
   .burbuja{right:0}.st{display:none}}
 @media (max-width:560px){.rejilla,.planes,.pasos{grid-template-columns:1fr}.btn{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
@@ -219,7 +220,7 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
         Descargar MiBotCholo
       </a>
       <div class="info" id="info">Para Windows 10 y 11 (64 bits) · gratis</div>
-      <div class="sello">🎁 Prueba SUPER gratis por 30 días</div>
+      <div class="sello">🎁 Prueba PRO gratis por 30 días</div>
     </div>
     <div class="cholo" id="cholo" title="¡Tócame!">
       <div class="cuerpo" id="cuerpo"><img id="cara" src="cara_lentes.png" alt="El Cholo, mascota de MiBotCholo"></div>
@@ -296,13 +297,11 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
       <li>Lectura del chat con voz</li><li>5 eventos y 5 stickers</li><li>1 kit · 2 usuarios especiales</li><li>Alertas de video, Tops y Objetivo</li>
       <li class="no">Voz CHOLO</li><li class="no">Pedidos de música</li><li class="no">Minijuegos</li></ul>
       <div class="bp"><a class="b-free descargar-js" href="https://github.com/DOGY750/bot-cholo/releases/latest">⬇ Descargar gratis</a><small>Gratis para siempre</small></div></div>
-    <div class="plan pro rev"><h3>PRO</h3><p class="q">Para streamers activos</p><ul>
-      <li>Eventos y stickers ilimitados</li><li>5 kits · usuarios especiales ilimitados</li><li>Voz CHOLO</li><li>Jarra, Fuegos, Cañón y Temporizador</li>
-      <li>Pedidos de música</li><li class="no">Minijuegos</li></ul>
-      <div class="bp"><a class="b-pro descargar-js" href="https://github.com/DOGY750/bot-cholo/releases/latest">⬇ Empezar con PRO</a><small>Descarga e instala; actívalo desde «Suscripciones»</small></div></div>
-    <div class="plan super rev"><span class="tag"><img src="cara_lentes.png" alt="">Todo incluido</span><h3>SUPER</h3><p class="q">La experiencia completa</p><ul>
-      <li>Todo lo de PRO</li><li>Kits ilimitados</li><li>Minijuegos</li><li>Archivos de hasta 1 GB</li><li>Soporte prioritario</li></ul>
-      <div class="bp"><a class="b-super descargar-js" href="https://github.com/DOGY750/bot-cholo/releases/latest">⬇ Probar SUPER gratis</a><small>30 días gratis al instalarlo (cuentas nuevas)</small></div></div>
+    <div class="plan super rev"><span class="tag"><img src="cara_lentes.png" alt="">Todo incluido</span><h3>PRO</h3><p class="q">La experiencia completa</p>
+      <p class="precio"><b>S/ 17</b> al mes con Yape<br><small>o US$ 5.50 con PayPal · 3 meses S/ 45 (US$ 14) · 1 año S/ 150 (US$ 47)</small></p><ul>
+      <li>Eventos y stickers ilimitados</li><li>Kits y usuarios especiales ilimitados</li><li>Varios kits activos a la vez</li><li>Minijuegos</li><li>Voz CHOLO</li>
+      <li>Jarra, Fuegos, Cañón y Temporizador</li><li>Pedidos de música</li><li>Archivos de hasta 1 GB</li><li>Soporte prioritario</li></ul>
+      <div class="bp"><a class="b-super descargar-js" href="https://github.com/DOGY750/bot-cholo/releases/latest">⬇ Probar PRO gratis</a><small>30 días gratis con todas las funciones y los límites de FREE al instalarlo (cuentas nuevas); luego actívalo desde «Suscripciones»</small></div></div>
   </div>
 </div></section>
 
@@ -324,9 +323,9 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
 <section id="preguntas"><div class="c">
   <img class="st" src="cara_feliz.png" alt="" style="--t:78px;--r:-10deg;top:10px;right:-10px">
   <h2 class="rev">Preguntas frecuentes</h2>
-  <details><summary>¿Es gratis?</summary><p>Sí, el plan FREE es gratis para siempre. Además, las cuentas nuevas tienen 30 días de prueba SUPER con todas las funciones.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí, el plan FREE es gratis para siempre. Además, las cuentas nuevas tienen 30 días de prueba PRO con todas las funciones (con los límites de FREE: 5 eventos, 5 stickers, 1 kit y 2 usuarios especiales).</p></details>
   <details><summary>¿Qué necesito?</summary><p>Una PC con Windows 10 u 11 de 64 bits, internet y tu cuenta de TikTok. Para usar overlays, TikTok LIVE Studio u OBS.</p></details>
-  <details><summary>¿Cómo pago PRO o SUPER?</summary><p>Desde la pestaña «Suscripciones» del programa, con Yape o PayPal. Se activa al instante, sin reiniciar.</p></details>
+  <details><summary>¿Cómo pago PRO?</summary><p>Desde la pestaña «Suscripciones» del programa, con Yape o PayPal. Se activa al instante, sin reiniciar.</p></details>
   <details><summary>¿Pierdo mis eventos si cambio de PC?</summary><p>No. Todo se guarda en tu nube: inicias sesión en otra PC y aparece todo igual.</p></details>
   <details><summary>¿Cómo me entero de las actualizaciones?</summary><p>El programa te avisa solo cuando hay una versión nueva, con un botón para descargarla.</p></details>
 </div></section>
@@ -335,7 +334,7 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
   <img class="st" src="cara_lentes.png" alt="" style="--t:96px;--r:-8deg;top:10px;left:8%">
   <img class="st" src="cara_canta.png" alt="" style="--t:86px;--r:9deg;top:30px;right:8%">
   <h2 class="rev">¿Listo para darle vida a tu directo?</h2>
-  <p class="sub2 rev">Descárgalo gratis y prueba SUPER por 30 días.</p>
+  <p class="sub2 rev">Descárgalo gratis y prueba PRO por 30 días.</p>
   <a class="btn descargar-js" href="https://github.com/DOGY750/bot-cholo/releases/latest">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
     Descargar MiBotCholo
@@ -385,7 +384,7 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
   // ---- el Cholo: cambia de cara y de frase al tocarlo, y se inclina siguiendo el puntero ----
   var caras = ["cara_lentes.png", "cara_feliz.png", "cara_picara.png", "cara_tranqui.png", "cara_canta.png"];
   var frases = ["¡Habla, causa! 🦙", "¿Ya lo instalaste o qué? 😎", "Manda tu regalo, pe 🎁", "¡Tu live va a estar bacán! 🔥",
-                "Yo leo tu chat, tú tranqui 🗣️", "¿Una canción con !play? 🎵", "¡Vamos con todo, compadre! 💪", "Prueba SUPER gratis 30 días 🎉"];
+                "Yo leo tu chat, tú tranqui 🗣️", "¿Una canción con !play? 🎵", "¡Vamos con todo, compadre! 💪", "Prueba PRO gratis 30 días 🎉"];
   var img = $("#cara"), burb = $("#burbuja"), cuerpo = $("#cuerpo"), hero = $("#cholo"), ic = 0, ifr = 0;
   caras.forEach(function (c) { var i = new Image(); i.src = c; });
   function ponerCara(c) {
@@ -453,7 +452,7 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
     mjPanel.innerHTML = '<div class="mj-pant mj-anim' + (j.vert ? " vert" : "") + '">' + (j.vid ? '<video src="' + j.vid + '" poster="juegos/cap/' + j.k + '_1.webp" autoplay muted loop playsinline preload="auto"></video>' : '<img src="' + j.img + '" alt="' + j.n + ' en un directo" loading="lazy">') + '<span class="vivo-tag">EN VIVO</span></div>' +
       '<div class="mj-info mj-anim"><h3>' + j.ico + " " + j.n + '</h3><p class="lem">' + j.lem + "</p>" +
       (j.ico2 ? '<div class="mj-iconos">' + j.ico2.map(function (n, k) { return '<img src="juegos/' + n + '.webp" alt="" style="animation-delay:' + k * 40 + 'ms">'; }).join("") + "</div>" : "") +
-      "<ul>" + j.li.map(function (l) { return '<li data-i="' + l[0] + '">' + l[1] + "</li>"; }).join("") + '</ul><span class="mj-sello">⭐ Plan SUPER (30 días gratis al instalar)</span></div>' +
+      "<ul>" + j.li.map(function (l) { return '<li data-i="' + l[0] + '">' + l[1] + "</li>"; }).join("") + '</ul><span class="mj-sello">⭐ Plan PRO (30 días gratis al instalar)</span></div>' +
       (j.caps ? '<div class="mj-caps mj-anim" aria-label="Capturas de ' + j.n + '">' + Array.from({ length: j.caps }, function (_, k) { return '<button data-k="' + k + '"><img src="juegos/cap/' + j.k + "_" + (k + 1) + '.webp" alt="Captura ' + (k + 1) + " de " + j.n + '" loading="lazy"></button>'; }).join("") + "</div>" : "");
     mjPanel.querySelectorAll(".mj-caps button").forEach(function (b) { b.addEventListener("click", function () { lbAbrir(j, +b.dataset.k); }); });
     clearTimeout(mjT); if (!manual) mjT = setTimeout(function () { if (!mjBox.classList.contains("mj-pausa")) mjMostrar((mjI + 1) % JUEGOS.length); else mjEsperar(); }, DUR);
@@ -502,10 +501,13 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
     ["juegos", "💗", "Quiéreme, Follow y Compartir", "Cada evento de un minijuego puede activarse también con un Quiéreme, un Follow o un Compartir (una vez por persona al día).", "super"],
     ["nube", "☁️", "Tu nube", "Todo se guarda en tu cuenta: inicias sesión en otra PC y aparece igual.", "free"],
     ["nube", "🧰", "Kits por juego", "Un kit de eventos para cada juego que transmites: cambias de kit con un clic.", "free"],
+    ["nube", "🔗", "Fusionar kits", "Junta dos kits en uno nuevo con los eventos y grupos de ambos, si no comparten regalos ni eventos.", "free"],
+    ["nube", "🧩", "Varios kits a la vez", "Suma kits al directo junto a tu kit principal, siempre que no compartan regalos ni eventos.", "pro"],
+    ["regalos", "⏳", "Delay por evento", "Si mandan muchos regalos seguidos, pon segundos de espera entre una activación y la siguiente.", "free"],
     ["nube", "🔄", "Se actualiza solo", "El programa te avisa de la versión nueva y se instala solo.", "free"]
   ];
   var CAT = [["todo", "✨ Todo"], ["voz", "🗣️ Voz y chat"], ["regalos", "🎁 Regalos"], ["overlays", "🎬 Overlays"], ["musica", "🎵 Música"], ["juegos", "🎮 Minijuegos"], ["nube", "☁️ Nube"]];
-  var fxRej = $("#fxRej"), fxFil = $("#fxFiltros"), PL = { free: "FREE", pro: "PRO", "super": "SUPER" };
+  var fxRej = $("#fxRej"), fxFil = $("#fxFiltros"), PL = { free: "FREE", pro: "PRO", "super": "PRO" };
   FX.forEach(function (f) {
     var d = document.createElement("div"); d.className = "fx"; d.dataset.c = f[0];
     d.innerHTML = '<span class="pl ' + f[4] + '">' + PL[f[4]] + '</span><div class="i">' + f[1] + "</div><h4>" + f[2] + "</h4><p>" + f[3] + '</p><span class="mas">Toca para ver más</span>';
