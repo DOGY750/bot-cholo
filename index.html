@@ -126,6 +126,57 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
 .rev.ok{opacity:1;transform:none}
 /* confeti */
 .confeti{position:fixed;width:10px;height:14px;top:0;left:0;pointer-events:none;z-index:99;border-radius:2px}
+/* ---------- minijuegos (escaparate dinámico) ---------- */
+.mj-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 auto 22px;position:relative;z-index:2}
+.mj-tab{position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;background:var(--fondo2);border:2px solid var(--borde);border-radius:999px;
+  padding:10px 18px;font:800 16px Nunito,sans-serif;color:var(--texto);cursor:pointer;transition:transform .15s,border-color .2s,box-shadow .2s}
+.mj-tab:hover{transform:translateY(-3px)}
+.mj-tab.sel{border-color:var(--c,var(--rojo));box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.mj-tab .bar{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--c,var(--rojo))}
+.mj-tab.sel .bar{animation:mjbar var(--dur,7s) linear forwards}.mj-pausa .mj-tab.sel .bar{animation-play-state:paused}
+@keyframes mjbar{to{width:100%}}
+.mj-panel{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:center;background:var(--fondo2);border:1px solid var(--borde);border-radius:26px;
+  padding:26px;box-shadow:var(--sombra);position:relative;z-index:2;min-height:420px}
+.mj-pant{position:relative;border-radius:18px;overflow:hidden;background:#111;box-shadow:0 16px 40px rgba(0,0,0,.3);aspect-ratio:16/9;transition:aspect-ratio .3s}
+.mj-pant.vert{aspect-ratio:9/16;max-height:520px;justify-self:center;width:auto;height:min(520px,70vh)}
+.mj-pant img{width:100%;height:100%;object-fit:cover;display:block}
+.mj-pant .vivo-tag{position:absolute;top:12px;left:12px;background:#fe2c55;color:#fff;font:800 12px Nunito,sans-serif;padding:4px 10px;border-radius:6px;letter-spacing:.5px}
+.mj-pant .vivo-tag:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:6px;animation:late 1s infinite}
+@keyframes late{50%{opacity:.2}}
+.mj-info h3{font-family:"Baloo 2",sans-serif;font-size:32px;margin:0 0 4px;line-height:1.1}
+.mj-info .lem{color:var(--sub);margin:0 0 14px;font-size:16px}
+.mj-info ul{list-style:none;padding:0;margin:0 0 16px}
+.mj-info li{padding:6px 0 6px 30px;position:relative;font-size:15.5px}
+.mj-info li b{color:var(--c,var(--rojo))}
+.mj-info li:before{content:attr(data-i);position:absolute;left:0;top:5px;font-size:18px}
+.mj-sello{display:inline-block;background:#7c3aed;color:#fff;font:800 13px Nunito,sans-serif;padding:5px 12px;border-radius:999px}
+.mj-iconos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.mj-iconos img{width:54px;height:54px;border-radius:12px;object-fit:cover;box-shadow:0 4px 10px rgba(0,0,0,.2);animation:mjsal .5s backwards;transition:transform .2s}
+.mj-iconos img:hover{transform:scale(1.15) rotate(-6deg)}
+@keyframes mjsal{from{opacity:0;transform:translateY(14px) scale(.7)}}
+.mj-anim{animation:mjent .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes mjent{from{opacity:0;transform:translateY(16px)}}
+/* ---------- explorador de funciones ---------- */
+.fx-filtros{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 22px;position:relative;z-index:2}
+.fx-filtros button{background:var(--fondo2);border:2px solid var(--borde);border-radius:999px;padding:8px 16px;font:800 14.5px Nunito,sans-serif;color:var(--texto);cursor:pointer;transition:all .15s}
+.fx-filtros button:hover{transform:translateY(-2px)}
+.fx-filtros button.sel{background:var(--texto);color:var(--fondo);border-color:var(--texto)}
+.fx-filtros button span{opacity:.6;font-weight:700;margin-left:4px}
+.fx-rej{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative;z-index:2}
+.fx{background:var(--fondo2);border:1px solid var(--borde);border-radius:16px;padding:16px;box-shadow:var(--sombra);cursor:pointer;position:relative;
+  transition:transform .25s,opacity .25s,box-shadow .2s}
+.fx:hover{transform:translateY(-5px) rotate(-.5deg)}
+.fx.fuera{display:none}.fx.nace{animation:fxnace .4s cubic-bezier(.2,.9,.3,1.25) backwards}
+@keyframes fxnace{from{opacity:0;transform:scale(.85) translateY(10px)}}
+.fx .i{font-size:28px;line-height:1}.fx h4{margin:8px 0 4px;font-size:16px;line-height:1.25}
+.fx p{margin:0;color:var(--sub);font-size:14px;max-height:0;overflow:hidden;transition:max-height .35s}
+.fx.abierta p{max-height:200px}.fx .mas{font-size:12.5px;color:var(--sub);font-weight:700}.fx.abierta .mas{display:none}
+.fx .pl{position:absolute;top:12px;right:12px;font:800 10.5px Nunito,sans-serif;padding:3px 8px;border-radius:999px;color:#fff;letter-spacing:.4px}
+.pl.free{background:var(--verde)}.pl.pro{background:var(--azul)}.pl.super{background:#7c3aed}
+.fx-cuenta{text-align:center;color:var(--sub);font-weight:800;margin:16px 0 0}
+.fx-cuenta b{font-size:22px;color:var(--texto)}
+@media (max-width:860px){.mj-panel{grid-template-columns:1fr;text-align:center}.mj-iconos{justify-content:center}.mj-info ul{text-align:left;display:inline-block}.fx-rej{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.mj-tab{font-size:14px;padding:8px 13px}.fx-rej{grid-template-columns:1fr}}
 @media (max-width:860px){.heroe,.accion,.instala{grid-template-columns:1fr;text-align:center}.lema{margin-left:auto;margin-right:auto}.cholo{order:-1}
   .accion h2,.accion .sub2{text-align:center}.vivo,.caras{justify-content:center}.rejilla,.planes{grid-template-columns:1fr 1fr}nav{display:none}
   .burbuja{right:0}.st{display:none}}
@@ -138,7 +189,7 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
 <div class="c">
   <header>
     <a class="marca" href="#"><img src="logo.png" alt="">MiBotCholo</a>
-    <nav><a href="#funciones">Funciones</a><a href="#accion">En acción</a><a href="#planes">Planes</a><a href="#instalar">Instalar</a><a href="#preguntas">Preguntas</a></nav>
+    <nav><a href="#funciones">Funciones</a><a href="#minijuegos">Minijuegos</a><a href="#accion">En acción</a><a href="#planes">Planes</a><a href="#instalar">Instalar</a><a href="#preguntas">Preguntas</a></nav>
   </header>
 
   <div class="heroe">
@@ -170,9 +221,27 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
     <div class="tarjeta rev"><div class="ico">🎁</div><h3>Eventos por regalos</h3><p>Cada regalo, like, seguidor o sticker puede sonar, pulsar una tecla en tu juego o mostrar un video.</p></div>
     <div class="tarjeta rev"><div class="ico">🎬</div><h3>Overlays para LIVE Studio</h3><p>Tops, jarra de regalos, fuegos artificiales, cañón, objetivo y temporizador para subathon.</p></div>
     <div class="tarjeta rev"><div class="ico">🎵</div><h3>Pedidos de música</h3><p>Tus espectadores piden canciones con <b>!play</b> y suenan en tu directo, con cola y moderación.</p></div>
-    <div class="tarjeta rev"><div class="ico">🎮</div><h3>Minijuegos</h3><p>Hoz Eterna y Stickman Arena: tus espectadores juegan con sus regalos y likes en pantalla.</p></div>
+    <div class="tarjeta rev"><div class="ico">🎮</div><h3>Minijuegos</h3><p>Hoz Eterna, Stickman Arena, Rally Andino y El Carrito Trepacerros: tus espectadores juegan con sus regalos y likes en pantalla.</p></div>
     <div class="tarjeta rev"><div class="ico">☁️</div><h3>Tu nube y kits</h3><p>Kits por juego, copias de seguridad automáticas y tus sonidos y videos siempre a salvo.</p></div>
   </div>
+</div></section>
+
+<section id="minijuegos"><div class="c">
+  <img class="st" src="cara_feliz.png" alt="" style="--t:78px;--r:-12deg;top:0;right:-18px">
+  <h2 class="rev">Minijuegos que se juegan con regalos</h2>
+  <p class="sub2 rev">Tus espectadores entran con un tap tap o un regalo y juegan en tu pantalla. Mientras más grande el regalo, más épico el efecto.</p>
+  <div id="mj" class="rev">
+    <div class="mj-tabs" id="mjTabs"></div>
+    <div class="mj-panel" id="mjPanel"></div>
+  </div>
+</div></section>
+
+<section id="todo"><div class="c">
+  <h2 class="rev">Todo lo que hace MiBotCholo</h2>
+  <p class="sub2 rev">Filtra por lo que te interesa y toca una función para ver de qué se trata.</p>
+  <div class="fx-filtros rev" id="fxFiltros"></div>
+  <div class="fx-rej" id="fxRej"></div>
+  <p class="fx-cuenta" id="fxCuenta"></p>
 </div></section>
 
 <section id="accion"><div class="c">
@@ -332,6 +401,97 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
     v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play(); }
     bs.textContent = v.muted ? "🔇 Escuchar al Cholo" : "🔊 Silenciar";
   });
+
+  // ---- MINIJUEGOS: pestañas que rotan solas (se detienen al pasar el mouse o al tocar una) ----
+  var JUEGOS = [
+    { k: "hoz", c: "#e0312b", ico: "⚔️", n: "Hoz Eterna", lem: "Arena de corte: cada espectador es una hoz que gira y pelea.", img: "juegos/hoz.webp", vert: false,
+      li: [["❤️", "<b>Tap taps</b> = más vida; <b>regalos</b> = vida y frenesí."], ["🔥", "10 niveles de poder: fuego, rayos, plasma, agujero negro, láseres, dragón y la corona divina."],
+           ["👑", "Rey de la arena para quien más dona y podio con los 3 mejores."], ["💗", "También se activa con un Quiéreme, un Follow o un Compartir."]] },
+    { k: "stick", c: "#2563eb", ico: "🥷", n: "Stickman Arena", lem: "Peleas 1 contra 1 con armas que suben de nivel con cada regalo.", img: "juegos/stick.webp", vert: false,
+      li: [["🗡️", "Espadas, motosierra, molotov, clones y hasta la bomba nuclear."], ["💥", "Combos, especiales y <b>¡FURIA VERDE!</b>"],
+           ["🏆", "Cola de retadores: el que gana se queda en el ring."], ["⏱️", "Rondas rápidas para que todos peleen."]] },
+    { k: "rally", c: "#159a54", ico: "🏁", n: "Rally Andino", lem: "Carrera de autos por la sierra: cada espectador maneja el suyo.", img: "juegos/rally.webp", vert: false,
+      li: [["🚀", "<b>Regalos</b> = turbo, escudo, misiles, aceite, cohete o el cóndor que te lleva volando."], ["🌋", "Poderes grandes: el huayco y el Inti que fulminan a los rivales."],
+           ["🎥", "La cámara corre al auto de quien mandó el regalo, al instante."], ["🏁", "Podio al cruzar la meta."]] },
+    { k: "trepa", c: "#f5b800", ico: "🚙", n: "El Carrito Trepacerros", lem: "Todos juntos suben la sierra con el Cholo al volante. Héroes ayudan y villanos estorban.", img: "juegos/trepacerros.webp", vert: true,
+      ico2: ["comuneros", "llama", "oro", "tt", "cohetes", "condor", "inca", "ekeko", "ronderos", "bache", "tuna", "granizo", "torpe", "ladron", "terremoto", "supay"],
+      li: [["🦸", "<b>11 héroes</b>: comuneros que empujan, patada de llama, llantas de oro, cóndor, Camino del Inca, Ekeko…"],
+           ["😈", "<b>11 villanos</b>: ronderos que jalan, bache, espinas de tuna, granizada, huayco, terremoto, Supay…"],
+           ["⚖️", "Cada villano tiene la misma fuerza que su héroe: si chocan, gana el que donó más."], ["🏆", "Metas, récords y WINS para todo el live."]] }
+  ];
+  var mjTabs = $("#mjTabs"), mjPanel = $("#mjPanel"), mjBox = $("#mj"), mjI = 0, mjT = null, DUR = 7000, mjVisto = false;
+  JUEGOS.forEach(function (j, i) {
+    var b = document.createElement("button"); b.className = "mj-tab"; b.style.setProperty("--c", j.c); b.style.setProperty("--dur", DUR / 1000 + "s");
+    b.innerHTML = "<span>" + j.ico + "</span>" + j.n + '<i class="bar"></i>';
+    b.addEventListener("click", function (e) { mjMostrar(i, true); confeti(e.clientX, e.clientY, 8); }); mjTabs.appendChild(b);
+  });
+  function mjMostrar(i, manual) {
+    mjI = i; var j = JUEGOS[i];
+    mjTabs.querySelectorAll(".mj-tab").forEach(function (b, k) { b.classList.remove("sel"); void b.offsetWidth; if (k === i) b.classList.add("sel"); });
+    mjPanel.style.setProperty("--c", j.c);
+    mjPanel.innerHTML = '<div class="mj-pant mj-anim' + (j.vert ? " vert" : "") + '"><img src="' + j.img + '" alt="' + j.n + ' en un directo" loading="lazy"><span class="vivo-tag">EN VIVO</span></div>' +
+      '<div class="mj-info mj-anim"><h3>' + j.ico + " " + j.n + '</h3><p class="lem">' + j.lem + "</p>" +
+      (j.ico2 ? '<div class="mj-iconos">' + j.ico2.map(function (n, k) { return '<img src="juegos/' + n + '.webp" alt="" style="animation-delay:' + k * 40 + 'ms">'; }).join("") + "</div>" : "") +
+      "<ul>" + j.li.map(function (l) { return '<li data-i="' + l[0] + '">' + l[1] + "</li>"; }).join("") + '</ul><span class="mj-sello">⭐ Plan SUPER (30 días gratis al instalar)</span></div>';
+    clearTimeout(mjT); if (!manual) mjT = setTimeout(function () { if (!mjBox.classList.contains("mj-pausa")) mjMostrar((mjI + 1) % JUEGOS.length); else mjEsperar(); }, DUR);
+    else mjBox.classList.add("mj-pausa");
+  }
+  function mjEsperar() { clearTimeout(mjT); mjT = setTimeout(function () { if (!mjBox.classList.contains("mj-pausa")) mjMostrar((mjI + 1) % JUEGOS.length); else mjEsperar(); }, 1500); }
+  mjBox.addEventListener("mouseenter", function () { mjBox.classList.add("mj-pausa"); });
+  mjBox.addEventListener("mouseleave", function () { mjBox.classList.remove("mj-pausa"); mjMostrar(mjI); });
+  JUEGOS.forEach(function (j) { var im = new Image(); im.src = j.img; });   // (precarga: el cambio de pestaña es instantáneo)
+  mjMostrar(0);
+
+  // ---- FUNCIONES: filtros con animación; al tocar una tarjeta se abre su explicación ----
+  var FX = [
+    ["voz", "🗣️", "Lee el chat con voz", "Decenas de voces en muchos idiomas. Lee comentarios, regalos y seguidores para que nunca te pierdas nada.", "free"],
+    ["voz", "🎙️", "Voz exclusiva CHOLO", "La voz del Cholo, hecha a medida para el bot, con su jerga peruana.", "pro"],
+    ["voz", "⭐", "Usuarios especiales", "Tus espectadores favoritos con su propia voz y saludo al entrar.", "free"],
+    ["regalos", "🎁", "Eventos por regalo", "Cada regalo, like, seguidor o sticker puede sonar, pulsar una tecla en tu juego o mostrar un video.", "free"],
+    ["regalos", "🎬", "Alertas de video", "Un video en pantalla cuando llega un regalo o un seguidor nuevo.", "free"],
+    ["regalos", "🎠", "Carrusel de eventos", "Muestra en pantalla qué regalo hace qué cosa, rotando solo.", "pro"],
+    ["overlays", "🏆", "Tops y Objetivo", "Ranking de donadores, de likes y una meta de regalos para el directo.", "free"],
+    ["overlays", "🫙", "Jarra de regalos", "Los regalos caen y se apilan en una jarra: tarro, pecera, alcancía de cerdito, estrella o llama. Al llenarse, rebosa.", "pro"],
+    ["overlays", "🎆", "Fuegos artificiales", "Cada regalo dispara fuegos artificiales con su imagen.", "pro"],
+    ["overlays", "💥", "Cañón de regalos", "Un cañón lanza los regalos por la pantalla.", "pro"],
+    ["overlays", "⏱️", "Temporizador subathon", "Cada regalo suma tiempo al directo.", "pro"],
+    ["musica", "🎵", "Pedidos de música", "Tus espectadores piden canciones con !play y suenan al instante, con cola, carátula y moderación.", "pro"],
+    ["musica", "📻", "Música al azar", "Si nadie pide, suenan éxitos del momento (Top 100 de YouTube Music por país). Un !play siempre gana.", "pro"],
+    ["juegos", "⚔️", "Hoz Eterna", "Arena de hoces giratorias: tap taps dan vida, regalos dan frenesí y poderes.", "super"],
+    ["juegos", "🥷", "Stickman Arena", "Peleas 1 contra 1 con armas que suben con cada regalo.", "super"],
+    ["juegos", "🏁", "Rally Andino", "Carrera de autos por la sierra con turbos, misiles y el cóndor.", "super"],
+    ["juegos", "🚙", "El Carrito Trepacerros", "Todo el live sube la sierra: 11 héroes y 11 villanos andinos.", "super"],
+    ["juegos", "💗", "Quiéreme, Follow y Compartir", "Cada evento de un minijuego puede activarse también con un Quiéreme, un Follow o un Compartir (una vez por persona al día).", "super"],
+    ["nube", "☁️", "Tu nube", "Todo se guarda en tu cuenta: inicias sesión en otra PC y aparece igual.", "free"],
+    ["nube", "🧰", "Kits por juego", "Un kit de eventos para cada juego que transmites: cambias de kit con un clic.", "free"],
+    ["nube", "🔄", "Se actualiza solo", "El programa te avisa de la versión nueva y se instala solo.", "free"]
+  ];
+  var CAT = [["todo", "✨ Todo"], ["voz", "🗣️ Voz y chat"], ["regalos", "🎁 Regalos"], ["overlays", "🎬 Overlays"], ["musica", "🎵 Música"], ["juegos", "🎮 Minijuegos"], ["nube", "☁️ Nube"]];
+  var fxRej = $("#fxRej"), fxFil = $("#fxFiltros"), PL = { free: "FREE", pro: "PRO", "super": "SUPER" };
+  FX.forEach(function (f) {
+    var d = document.createElement("div"); d.className = "fx"; d.dataset.c = f[0];
+    d.innerHTML = '<span class="pl ' + f[4] + '">' + PL[f[4]] + '</span><div class="i">' + f[1] + "</div><h4>" + f[2] + "</h4><p>" + f[3] + '</p><span class="mas">Toca para ver más</span>';
+    d.addEventListener("click", function () { d.classList.toggle("abierta"); }); fxRej.appendChild(d);
+  });
+  CAT.forEach(function (c, i) {
+    var n = c[0] === "todo" ? FX.length : FX.filter(function (f) { return f[0] === c[0]; }).length;
+    var b = document.createElement("button"); b.innerHTML = c[1] + "<span>" + n + "</span>"; if (!i) b.className = "sel";
+    b.addEventListener("click", function () { fxFil.querySelectorAll("button").forEach(function (x) { x.classList.remove("sel"); }); b.classList.add("sel"); fxFiltrar(c[0]); });
+    fxFil.appendChild(b);
+  });
+  function fxFiltrar(cat) {
+    var k = 0;
+    fxRej.querySelectorAll(".fx").forEach(function (d) {
+      var ok = cat === "todo" || d.dataset.c === cat; d.classList.toggle("fuera", !ok); d.classList.remove("nace");
+      if (ok) { void d.offsetWidth; d.style.animationDelay = (k++ * 45) + "ms"; d.classList.add("nace"); }
+    });
+    fxContar(k);
+  }
+  function fxContar(n) {
+    var el = $("#fxCuenta"), t0 = performance.now();
+    (function paso(t) { var q = Math.min(1, (t - t0) / 600); el.innerHTML = "<b>" + Math.round(n * q) + "</b> funciones" + (n === FX.length ? " y contando 🦙" : ""); if (q < 1) requestAnimationFrame(paso); })(t0);
+  }
+  fxFiltrar("todo");
 
   // ---- confeti al descargar ----
   document.querySelectorAll(".descargar-js").forEach(function (a) {
