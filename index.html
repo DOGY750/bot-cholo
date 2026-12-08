@@ -155,6 +155,24 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
 .mj-iconos img:hover{transform:scale(1.15) rotate(-6deg)}
 @keyframes mjsal{from{opacity:0;transform:translateY(14px) scale(.7)}}
 .mj-anim{animation:mjent .45s cubic-bezier(.2,.9,.3,1.2)}
+/* tráiler con sonido + video de cada juego + capturas */
+.mj-trailer{position:relative;max-width:980px;margin:0 auto 30px;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 22px 50px rgba(0,0,0,.35);aspect-ratio:16/9}
+.mj-trailer video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.mj-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:0;cursor:pointer;color:#fff;
+  background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55));font:800 20px Nunito,sans-serif;transition:opacity .3s}
+.mj-play b{width:92px;height:92px;border-radius:50%;background:#fe2c55;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(254,44,85,.6);animation:mjlat 1.6s infinite}
+.mj-play b:after{content:"";border-left:30px solid #fff;border-top:19px solid transparent;border-bottom:19px solid transparent;margin-left:8px}
+.mj-play.oculto{opacity:0;pointer-events:none}
+@keyframes mjlat{70%{box-shadow:0 0 0 26px rgba(254,44,85,0)}100%{box-shadow:0 0 0 0 rgba(254,44,85,0)}}
+.mj-pant video{width:100%;height:100%;object-fit:cover;display:block}
+.mj-caps{grid-column:1/-1;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;scrollbar-width:thin}
+.mj-caps button{flex:0 0 auto;width:220px;aspect-ratio:16/9;border:0;padding:0;border-radius:12px;overflow:hidden;cursor:zoom-in;scroll-snap-align:start;box-shadow:0 6px 16px rgba(0,0,0,.22);transition:transform .2s}
+.mj-caps button:hover{transform:translateY(-4px) scale(1.03)}
+.mj-caps img{width:100%;height:100%;object-fit:cover;display:block}
+.mj-lb{position:fixed;inset:0;z-index:999;background:rgba(5,8,16,.92);display:none;align-items:center;justify-content:center;padding:20px}
+.mj-lb.abierto{display:flex}.mj-lb img{max-width:min(1280px,96vw);max-height:86vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.mj-lb button{position:absolute;border:0;background:rgba(255,255,255,.14);color:#fff;font:800 28px Nunito,sans-serif;width:54px;height:54px;border-radius:50%;cursor:pointer}
+.mj-lb .x{top:18px;right:18px}.mj-lb .ant{left:18px;top:50%}.mj-lb .sig{right:18px;top:50%}
 @keyframes mjent{from{opacity:0;transform:translateY(16px)}}
 /* ---------- explorador de funciones ---------- */
 .fx-filtros{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 22px;position:relative;z-index:2}
@@ -230,11 +248,14 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
   <img class="st" src="cara_feliz.png" alt="" style="--t:78px;--r:-12deg;top:0;right:-18px">
   <h2 class="rev">Minijuegos que se juegan con regalos</h2>
   <p class="sub2 rev">Tus espectadores entran con un tap tap o un regalo y juegan en tu pantalla. Mientras más grande el regalo, más épico el efecto.</p>
+  <div class="mj-trailer rev"><video id="mjTrailer" src="juegos/trailer.mp4" poster="juegos/trailer.jpg" preload="metadata" playsinline controls></video>
+    <button class="mj-play" id="mjPlay" aria-label="Ver el tráiler con sonido"><b></b>Mira los minijuegos en acción 🔊</button></div>
   <div id="mj" class="rev">
     <div class="mj-tabs" id="mjTabs"></div>
     <div class="mj-panel" id="mjPanel"></div>
   </div>
 </div></section>
+<div class="mj-lb" id="mjLb"><img alt="Captura del minijuego"><button class="x" aria-label="Cerrar">×</button><button class="ant" aria-label="Anterior">‹</button><button class="sig" aria-label="Siguiente">›</button></div>
 
 <section id="todo"><div class="c">
   <h2 class="rev">Todo lo que hace MiBotCholo</h2>
@@ -404,16 +425,16 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
 
   // ---- MINIJUEGOS: pestañas que rotan solas (se detienen al pasar el mouse o al tocar una) ----
   var JUEGOS = [
-    { k: "hoz", c: "#e0312b", ico: "⚔️", n: "Hoz Eterna", lem: "Arena de corte: cada espectador es una hoz que gira y pelea.", img: "juegos/hoz.webp", vert: false,
+    { k: "hoz", c: "#e0312b", ico: "⚔️", n: "Hoz Eterna", lem: "Arena de corte: cada espectador es una hoz que gira y pelea.", img: "juegos/hoz.webp", vid: "juegos/hoz.mp4", caps: 4, vert: false,
       li: [["❤️", "<b>Tap taps</b> = más vida; <b>regalos</b> = vida y frenesí."], ["🔥", "10 niveles de poder: fuego, rayos, plasma, agujero negro, láseres, dragón y la corona divina."],
            ["👑", "Rey de la arena para quien más dona y podio con los 3 mejores."], ["💗", "También se activa con un Quiéreme, un Follow o un Compartir."]] },
-    { k: "stick", c: "#2563eb", ico: "🥷", n: "Stickman Arena", lem: "Peleas 1 contra 1 con armas que suben de nivel con cada regalo.", img: "juegos/stick.webp", vert: false,
+    { k: "stick", c: "#2563eb", ico: "🥷", n: "Stickman Arena", lem: "Peleas 1 contra 1 con armas que suben de nivel con cada regalo.", img: "juegos/stick.webp", vid: "juegos/stick.mp4", caps: 4, vert: false,
       li: [["🗡️", "Espadas, motosierra, molotov, clones y hasta la bomba nuclear."], ["💥", "Combos, especiales y <b>¡FURIA VERDE!</b>"],
            ["🏆", "Cola de retadores: el que gana se queda en el ring."], ["⏱️", "Rondas rápidas para que todos peleen."]] },
-    { k: "rally", c: "#159a54", ico: "🏁", n: "Rally Andino", lem: "Carrera de autos por la sierra: cada espectador maneja el suyo.", img: "juegos/rally.webp", vert: false,
+    { k: "rally", c: "#159a54", ico: "🏁", n: "Rally Andino", lem: "Carrera de autos por la sierra: cada espectador maneja el suyo.", img: "juegos/rally.webp", vid: "juegos/rally.mp4", caps: 4, vert: false,
       li: [["🚀", "<b>Regalos</b> = turbo, escudo, misiles, aceite, cohete o el cóndor que te lleva volando."], ["🌋", "Poderes grandes: el huayco y el Inti que fulminan a los rivales."],
            ["🎥", "La cámara corre al auto de quien mandó el regalo, al instante."], ["🏁", "Podio al cruzar la meta."]] },
-    { k: "trepa", c: "#f5b800", ico: "🚙", n: "El Carrito Trepacerros", lem: "Todos juntos suben la sierra con el Cholo al volante. Héroes ayudan y villanos estorban.", img: "juegos/trepacerros.webp", vert: true,
+    { k: "trepa", c: "#f5b800", ico: "🚙", n: "El Carrito Trepacerros", lem: "Todos juntos suben la sierra con el Cholo al volante. Héroes ayudan y villanos estorban.", img: "juegos/trepacerros.webp", vid: "juegos/trepa.mp4", caps: 6, vert: false,
       ico2: ["comuneros", "llama", "oro", "tt", "cohetes", "condor", "inca", "ekeko", "ronderos", "bache", "tuna", "granizo", "torpe", "ladron", "terremoto", "supay"],
       li: [["🦸", "<b>11 héroes</b>: comuneros que empujan, patada de llama, llantas de oro, cóndor, Camino del Inca, Ekeko…"],
            ["😈", "<b>11 villanos</b>: ronderos que jalan, bache, espinas de tuna, granizada, huayco, terremoto, Supay…"],
@@ -429,10 +450,12 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
     mjI = i; var j = JUEGOS[i];
     mjTabs.querySelectorAll(".mj-tab").forEach(function (b, k) { b.classList.remove("sel"); void b.offsetWidth; if (k === i) b.classList.add("sel"); });
     mjPanel.style.setProperty("--c", j.c);
-    mjPanel.innerHTML = '<div class="mj-pant mj-anim' + (j.vert ? " vert" : "") + '"><img src="' + j.img + '" alt="' + j.n + ' en un directo" loading="lazy"><span class="vivo-tag">EN VIVO</span></div>' +
+    mjPanel.innerHTML = '<div class="mj-pant mj-anim' + (j.vert ? " vert" : "") + '">' + (j.vid ? '<video src="' + j.vid + '" poster="juegos/cap/' + j.k + '_1.webp" autoplay muted loop playsinline preload="auto"></video>' : '<img src="' + j.img + '" alt="' + j.n + ' en un directo" loading="lazy">') + '<span class="vivo-tag">EN VIVO</span></div>' +
       '<div class="mj-info mj-anim"><h3>' + j.ico + " " + j.n + '</h3><p class="lem">' + j.lem + "</p>" +
       (j.ico2 ? '<div class="mj-iconos">' + j.ico2.map(function (n, k) { return '<img src="juegos/' + n + '.webp" alt="" style="animation-delay:' + k * 40 + 'ms">'; }).join("") + "</div>" : "") +
-      "<ul>" + j.li.map(function (l) { return '<li data-i="' + l[0] + '">' + l[1] + "</li>"; }).join("") + '</ul><span class="mj-sello">⭐ Plan SUPER (30 días gratis al instalar)</span></div>';
+      "<ul>" + j.li.map(function (l) { return '<li data-i="' + l[0] + '">' + l[1] + "</li>"; }).join("") + '</ul><span class="mj-sello">⭐ Plan SUPER (30 días gratis al instalar)</span></div>' +
+      (j.caps ? '<div class="mj-caps mj-anim" aria-label="Capturas de ' + j.n + '">' + Array.from({ length: j.caps }, function (_, k) { return '<button data-k="' + k + '"><img src="juegos/cap/' + j.k + "_" + (k + 1) + '.webp" alt="Captura ' + (k + 1) + " de " + j.n + '" loading="lazy"></button>'; }).join("") + "</div>" : "");
+    mjPanel.querySelectorAll(".mj-caps button").forEach(function (b) { b.addEventListener("click", function () { lbAbrir(j, +b.dataset.k); }); });
     clearTimeout(mjT); if (!manual) mjT = setTimeout(function () { if (!mjBox.classList.contains("mj-pausa")) mjMostrar((mjI + 1) % JUEGOS.length); else mjEsperar(); }, DUR);
     else mjBox.classList.add("mj-pausa");
   }
@@ -441,6 +464,21 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
   mjBox.addEventListener("mouseleave", function () { mjBox.classList.remove("mj-pausa"); mjMostrar(mjI); });
   JUEGOS.forEach(function (j) { var im = new Image(); im.src = j.img; });   // (precarga: el cambio de pestaña es instantáneo)
   mjMostrar(0);
+  // tráiler: se reproduce CON sonido al tocarlo (los navegadores no dejan sonar solo); al verlo se pausa el carrusel
+  var tr = $("#mjTrailer"), tp = $("#mjPlay");
+  tp.addEventListener("click", function () { tr.muted = false; tr.play(); tp.classList.add("oculto"); });
+  tr.addEventListener("play", function () { tp.classList.add("oculto"); }); tr.addEventListener("pause", function () { if (!tr.seeking) tp.classList.remove("oculto"); });
+  // visor de capturas (flechas, teclado y deslizar con el dedo)
+  var lb = $("#mjLb"), lbI = lb.querySelector("img"), lbJ = null, lbK = 0, tx0 = null;
+  function lbPon() { lbI.src = "juegos/cap/" + lbJ.k + "_" + (lbK + 1) + ".webp"; }
+  function lbAbrir(j, k) { lbJ = j; lbK = k; lbPon(); lb.classList.add("abierto"); mjBox.classList.add("mj-pausa"); }
+  function lbMover(d) { lbK = (lbK + d + lbJ.caps) % lbJ.caps; lbPon(); }
+  function lbCerrar() { lb.classList.remove("abierto"); }
+  lb.querySelector(".x").onclick = lbCerrar; lb.querySelector(".ant").onclick = function () { lbMover(-1); }; lb.querySelector(".sig").onclick = function () { lbMover(1); };
+  lb.addEventListener("click", function (e) { if (e.target === lb) lbCerrar(); });
+  document.addEventListener("keydown", function (e) { if (!lb.classList.contains("abierto")) return; if (e.key === "Escape") lbCerrar(); if (e.key === "ArrowLeft") lbMover(-1); if (e.key === "ArrowRight") lbMover(1); });
+  lb.addEventListener("touchstart", function (e) { tx0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", function (e) { if (tx0 === null) return; var d = e.changedTouches[0].clientX - tx0; if (Math.abs(d) > 40) lbMover(d < 0 ? 1 : -1); tx0 = null; });
 
   // ---- FUNCIONES: filtros con animación; al tocar una tarjeta se abre su explicación ----
   var FX = [
