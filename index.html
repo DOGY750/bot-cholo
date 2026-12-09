@@ -201,9 +201,24 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
   .burbuja{right:0}.st{display:none}}
 @media (max-width:560px){.rejilla,.planes,.pasos{grid-template-columns:1fr}.btn{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+/* aviso: navegador interno de TikTok / Instagram / Facebook (ahí la descarga no funciona) */
+#enApp{display:none;position:sticky;top:0;z-index:999;background:#111;color:#fff;padding:12px 14px;font-size:15px;line-height:1.35;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+#enApp.si{display:block}
+#enApp .f{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;max-width:720px;margin:0 auto;position:relative;padding-right:34px}
+#enApp .t{flex:1 1 260px}
+#enApp b.p{display:inline-block;background:#fe2c55;color:#fff;border-radius:6px;padding:0 6px;margin:0 2px;letter-spacing:1px}
+#enApp button#enAppCopiar{flex:none;border:0;border-radius:10px;padding:9px 12px;font-weight:800;font-size:14px;background:#25f4ee;color:#111;cursor:pointer}
+#enApp button.x{border:0;cursor:pointer;position:absolute;top:-6px;right:-6px;background:transparent;color:#aaa;font-size:20px;padding:4px 8px}
+#enApp.llama{animation:enAppL .5s ease-in-out 3}
+@keyframes enAppL{50%{background:#fe2c55}}
+#enAppFlecha{display:inline-block;margin-left:4px;animation:enAppF 1s ease-in-out infinite}
+@keyframes enAppF{50%{transform:translateY(-6px)}}
 </style>
 </head>
 <body>
+<div id="enApp" role="alert"><div class="f"><div class="t">⚠️ Estás en el navegador de <span id="enAppNom">TikTok</span> y aquí la descarga no funciona.
+Toca <b class="p">•••</b> arriba a la derecha → <b>«Abrir en el navegador»</b>.<span id="enAppFlecha">↗️</span> Es para PC con Windows: también puedes copiar el enlace y abrirlo en tu computadora.</div>
+<button type="button" id="enAppCopiar">Copiar enlace</button><button type="button" class="x" id="enAppX" aria-label="Cerrar">✕</button></div></div>
 <div class="franja"></div>
 <div class="c">
   <header>
@@ -301,7 +316,7 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
       <p class="precio"><b>S/ 17</b> al mes con Yape<br><small>o US$ 5.50 con PayPal · 3 meses S/ 45 (US$ 14) · 1 año S/ 150 (US$ 47)</small></p><ul>
       <li>Eventos y stickers ilimitados</li><li>Kits y usuarios especiales ilimitados</li><li>Varios kits activos a la vez</li><li>Minijuegos</li><li>Voz CHOLO</li>
       <li>Jarra, Fuegos, Cañón y Temporizador</li><li>Pedidos de música</li><li>Archivos de hasta 1 GB</li><li>Soporte prioritario</li></ul>
-      <div class="bp"><a class="b-super descargar-js" href="https://github.com/DOGY750/bot-cholo/releases/latest">⬇ Probar PRO gratis</a><small>30 días gratis con todas las funciones y los límites de FREE al instalarlo (cuentas nuevas); luego actívalo desde «Suscripciones»</small></div></div>
+      <div class="bp"><a class="b-super descargar-js" href="https://github.com/DOGY750/bot-cholo/releases/latest">⬇ Probar PRO gratis</a><small>30 días gratis con todas las funciones y los límites de FREE al instalarlo (cuentas nuevas); luego actívalo desde la pestaña «Pagos»</small></div></div>
   </div>
 </div></section>
 
@@ -325,7 +340,7 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
   <h2 class="rev">Preguntas frecuentes</h2>
   <details><summary>¿Es gratis?</summary><p>Sí, el plan FREE es gratis para siempre. Además, las cuentas nuevas tienen 30 días de prueba PRO con todas las funciones (con los límites de FREE: 5 eventos, 5 stickers, 1 kit y 2 usuarios especiales).</p></details>
   <details><summary>¿Qué necesito?</summary><p>Una PC con Windows 10 u 11 de 64 bits, internet y tu cuenta de TikTok. Para usar overlays, TikTok LIVE Studio u OBS.</p></details>
-  <details><summary>¿Cómo pago PRO?</summary><p>Desde la pestaña «Suscripciones» del programa, con Yape o PayPal. Se activa al instante, sin reiniciar.</p></details>
+  <details><summary>¿Cómo pago PRO?</summary><p>Desde la pestaña «Pagos» del programa, con Yape o PayPal. Es un pago único por el periodo que elijas (1 mes, 3 meses o 1 año), sin cobros automáticos: cuando termine, si quieres seguir, vuelves a pagar tú. Se activa al instante, sin reiniciar.</p></details>
   <details><summary>¿Pierdo mis eventos si cambio de PC?</summary><p>No. Todo se guarda en tu nube: inicias sesión en otra PC y aparece todo igual.</p></details>
   <details><summary>¿Cómo me entero de las actualizaciones?</summary><p>El programa te avisa solo cuando hay una versión nueva, con un botón para descargarla.</p></details>
 </div></section>
@@ -532,6 +547,26 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
     (function paso(t) { var q = Math.min(1, (t - t0) / 600); el.innerHTML = "<b>" + Math.round(n * q) + "</b> funciones" + (n === FX.length ? " y contando 🦙" : ""); if (q < 1) requestAnimationFrame(paso); })(t0);
   }
   fxFiltrar("todo");
+
+  // ---- navegador interno de TikTok / Instagram / Facebook: ahí no se puede descargar -> aviso para abrir en el navegador ----
+  (function () {
+    var ua = navigator.userAgent || "", nom = /musical_ly|Bytedance|TikTok|trill|aweme/i.test(ua) ? "TikTok"
+      : (/Instagram/i.test(ua) ? "Instagram" : (/FBAN|FBAV|FB_IAB/i.test(ua) ? "Facebook" : ""));
+    if (!nom) return;
+    var av = $("#enApp"); $("#enAppNom").textContent = nom; av.classList.add("si");
+    $("#enAppX").addEventListener("click", function () { av.classList.remove("si"); });
+    $("#enAppCopiar").addEventListener("click", function () {
+      var b = this, url = location.href.split("#")[0], listo = function () { b.textContent = "¡Copiado! ✔"; setTimeout(function () { b.textContent = "Copiar enlace"; }, 2500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(listo, function () { prompt("Copia este enlace:", url); });
+      else prompt("Copia este enlace:", url);
+    });
+    document.querySelectorAll(".descargar-js").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault(); av.classList.add("si"); av.classList.remove("llama"); void av.offsetWidth; av.classList.add("llama");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  })();
 
   // ---- confeti al descargar ----
   document.querySelectorAll(".descargar-js").forEach(function (a) {
