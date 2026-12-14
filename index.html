@@ -118,6 +118,13 @@ h2{font-family:"Baloo 2",sans-serif;font-size:clamp(28px,4vw,40px);margin:0 0 8p
 .llama .burbuja{position:relative;top:auto;right:auto;display:inline-block;margin-bottom:10px}
 .aviso{max-width:760px;margin:24px auto 0;background:var(--fondo2);border:1px dashed var(--borde);border-radius:14px;padding:14px 18px;color:var(--sub);font-size:15px}
 .final{text-align:center;padding:60px 20px 70px;position:relative}
+/* ---------- ayuda con el aviso azul de Windows (sale al pulsar Descargar) ---------- */
+#ayudaWin{max-width:560px;width:calc(100% - 32px);border:1px solid var(--borde);border-radius:20px;padding:24px;background:var(--fondo2);color:var(--texto)}
+#ayudaWin::backdrop{background:rgba(0,0,0,.6)}
+#ayudaWin h3{margin:0 0 6px;font-size:22px;outline:0}#ayudaWin p{margin:10px 0;color:var(--sub);font-size:15px}
+#ayudaWin ol{padding-left:22px;margin:14px 0}#ayudaWin li{margin:8px 0}
+#ayudaWin img{display:block;width:100%;max-width:330px;height:auto;margin:8px 0 12px;border-radius:8px}
+#ayudaWin button{width:100%;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:800;color:#fff;background:var(--boton);cursor:pointer}
 details{background:var(--fondo2);border:1px solid var(--borde);border-radius:14px;padding:14px 18px;margin:10px auto;max-width:760px;position:relative;z-index:2}
 summary{cursor:pointer;font-weight:800}
 details p{color:var(--sub);margin:10px 0 0}
@@ -340,19 +347,19 @@ Toca <b class="p">•••</b> arriba a la derecha → <b>«Abrir en el navegad
   <div class="instala">
     <div class="pasos">
       <div class="paso rev"><h3>Descarga</h3><p>Pulsa «Descargar MiBotCholo» y guarda el instalador.</p></div>
-      <div class="paso rev"><h3>Ábrelo</h3><p>Si aparece «Windows protegió tu PC», pulsa <b>Más información → Ejecutar de todas formas</b>.</p></div>
+      <div class="paso rev"><h3>Ábrelo</h3><p>Si aparece «Windows protegió su PC», pulsa <b>Más información → Ejecutar de todas formas</b>.</p></div>
       <div class="paso rev"><h3>Instala</h3><p>Siguiente → Instalar. Se crea el acceso directo en tu escritorio.</p></div>
       <div class="paso rev"><h3>Conecta</h3><p>Inicia sesión con tu cuenta de TikTok y ¡a transmitir!</p></div>
     </div>
     <div class="llama rev"><div class="burbuja" id="burbujaLlama">¡Así te recibo al abrir el bot! 🦙</div><img id="llama" src="llama.webp" alt="La llamita de MiBotCholo"></div>
   </div>
-  <div class="aviso rev">ℹ️ El aviso azul de Windows sale con programas nuevos que aún no tienen firma digital. MiBotCholo es seguro y no lleva publicidad ni programas extra.</div>
+  <div class="aviso rev">ℹ️ MiBotCholo es un programa nuevo: Windows muestra el aviso azul porque todavía no conoce el archivo, y su reputación crece poco a poco con las descargas. Después, al actualizar desde el propio programa, ya no sale. No lleva publicidad ni programas extra. Descárgalo siempre desde esta página.</div>
 </div></section>
 
 <section id="preguntas"><div class="c">
   <img class="st" src="cara_feliz.png" alt="" style="--t:78px;--r:-10deg;top:10px;right:-10px">
   <h2 class="rev">Preguntas frecuentes</h2>
-  <details><summary>¿Es gratis?</summary><p>Sí, el plan FREE es gratis para siempre. Además, las cuentas nuevas tienen 30 días de prueba PRO con todas las funciones (con los límites de FREE: 5 eventos, 5 stickers, 1 kit y 2 usuarios especiales).</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí, el plan FREE es gratis para siempre. Además, las cuentas nuevas tienen 30 días de prueba PRO con todas las funciones (con los límites de FREE: 5 eventos por kit, 5 stickers, 2 kits y 2 usuarios especiales).</p></details>
   <details><summary>¿Qué necesito?</summary><p>Una PC con Windows 10 u 11 de 64 bits, internet y tu cuenta de TikTok. Para usar overlays, TikTok LIVE Studio u OBS.</p></details>
   <details><summary>¿Cómo pago PRO?</summary><p>Desde la pestaña «Pagos» del programa, con Yape o PayPal. Es un pago único por el periodo que elijas (1 mes, 3 meses o 1 año), sin cobros automáticos: cuando termine, si quieres seguir, vuelves a pagar tú. Se activa al instante, sin reiniciar.</p></details>
   <details><summary>¿Pierdo mis eventos si cambio de PC?</summary><p>No. Todo se guarda en tu nube: inicias sesión en otra PC y aparece todo igual.</p></details>
@@ -369,6 +376,19 @@ Toca <b class="p">•••</b> arriba a la derecha → <b>«Abrir en el navegad
     Descargar MiBotCholo
   </a>
 </div>
+<dialog id="ayudaWin" aria-labelledby="ayudaWinT">
+  <h3 id="ayudaWinT" tabindex="-1" autofocus>⬇️ Tu descarga está en marcha</h3>
+  <p>Al abrir el instalador, Windows puede mostrar una ventana azul: <b>«Windows protegió su PC»</b>. Para continuar:</p>
+  <ol>
+    <li>Pulsa <b>«Más información»</b>, debajo del texto.<img src="windows_1.webp" width="662" height="315" alt="Ventana azul de Windows con el enlace «Más información» señalado"></li>
+    <li>Pulsa el botón <b>«Ejecutar de todas formas»</b>.<img src="windows_2.webp" width="659" height="320" alt="La misma ventana con el botón «Ejecutar de todas formas» señalado"></li>
+    <li>Cuando Windows pida permiso, pulsa <b>«Sí»</b>.</li>
+  </ol>
+  <p><b>¿Por qué sale?</b> MiBotCholo es un programa nuevo y Windows avisa cuando todavía no conoce un archivo. Su reputación crece poco a poco, con las descargas de cada versión.</p>
+  <p><b>Solo pasa al instalarlo desde la web.</b> Las siguientes versiones se instalan desde el propio programa, con «Descargar e instalar», y ya no sale esta ventana.</p>
+  <p>Hazlo solo con el instalador que descargaste desde esta página.</p>
+  <form method="dialog"><button>Entendido</button></form>
+</dialog>
 <div class="franja"></div>
 <footer><div class="c">© <span id="anio">2026</span> MiBotCholo · Cholotubbie · <a href="https://github.com/DOGY750/bot-cholo/releases">Todas las versiones</a></div></footer>
 
@@ -592,6 +612,11 @@ Toca <b class="p">•••</b> arriba a la derecha → <b>«Abrir en el navegad
       });
     });
   })();
+
+  // ---- ayuda con el aviso azul de Windows: antes de abrir el instalador (cuando ya está abierto, el aviso ya pasó) ----
+  document.querySelectorAll(".descargar-js").forEach(function (a) {
+    a.addEventListener("click", function (e) { var d = $("#ayudaWin"); if (!e.defaultPrevented && d.showModal && !d.open) d.showModal(); });
+  });
 
   // ---- confeti al descargar ----
   document.querySelectorAll(".descargar-js").forEach(function (a) {
