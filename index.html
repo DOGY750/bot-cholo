@@ -170,6 +170,11 @@ footer{border-top:1px solid var(--borde);padding:22px 0;color:var(--sub);font-si
 .mj-caps button{flex:0 0 auto;width:220px;aspect-ratio:16/9;border:0;padding:0;border-radius:12px;overflow:hidden;cursor:zoom-in;scroll-snap-align:start;box-shadow:0 6px 16px rgba(0,0,0,.22);transition:transform .2s}
 .mj-caps button:hover{transform:translateY(-4px) scale(1.03)}
 .mj-caps img{width:100%;height:100%;object-fit:cover;display:block}
+.kit-vid{max-width:980px;margin:0 auto 24px;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 22px 50px rgba(0,0,0,.35);aspect-ratio:16/9}
+.kit-vid video{width:100%;height:100%;display:block;object-fit:contain}
+.kit-grupo{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 18px;position:relative;z-index:2}
+.kit-grupo figure{margin:0;width:92px;background:var(--fondo2);border:1px solid var(--borde);border-radius:14px;padding:8px 4px;text-align:center;font-weight:800;font-size:12.5px;box-shadow:var(--sombra)}
+.kit-grupo img{width:64px;height:64px;object-fit:contain;display:block;margin:0 auto 4px}
 .mj-lb{position:fixed;inset:0;z-index:999;background:rgba(5,8,16,.92);display:none;align-items:center;justify-content:center;padding:20px}
 .mj-lb.abierto{display:flex}.mj-lb img{max-width:min(1280px,96vw);max-height:86vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .mj-lb button{position:absolute;border:0;background:rgba(255,255,255,.14);color:#fff;font:800 28px Nunito,sans-serif;width:54px;height:54px;border-radius:50%;cursor:pointer}
@@ -223,7 +228,7 @@ Toca <b class="p">•••</b> arriba a la derecha → <b>«Abrir en el navegad
 <div class="c">
   <header>
     <a class="marca" href="#"><img src="logo.png" alt="">MiBotCholo</a>
-    <nav><a href="#funciones">Funciones</a><a href="#minijuegos">Minijuegos</a><a href="#accion">En acción</a><a href="#planes">Planes</a><a href="#instalar">Instalar</a><a href="#preguntas">Preguntas</a></nav>
+    <nav><a href="#funciones">Funciones</a><a href="#minijuegos">Minijuegos</a><a href="#kits">Kits listos</a><a href="#accion">En acción</a><a href="#planes">Planes</a><a href="#instalar">Instalar</a><a href="#preguntas">Preguntas</a></nav>
   </header>
 
   <div class="heroe">
@@ -272,6 +277,15 @@ Toca <b class="p">•••</b> arriba a la derecha → <b>«Abrir en el navegad
   </div>
 </div></section>
 <div class="mj-lb" id="mjLb"><img alt="Captura del minijuego"><button class="x" aria-label="Cerrar">×</button><button class="ant" aria-label="Anterior">‹</button><button class="sig" aria-label="Siguiente">›</button></div>
+
+<section id="kits"><div class="c">
+  <h2 class="rev">Kits listos: eliges el juego y ya</h2>
+  <p class="sub2 rev">El kit de <b>Left 4 Dead 2</b> ya viene armado: cada regalo manda infectados, ayudas, castigos o cosas divertidas a tu partida, con su sonido. Instala solo el complemento del juego y el nombre de quien mandó el regalo sale encima de sus infectados.</p>
+  <div class="kit-vid rev"><video src="juegos/l4d2.mp4" poster="juegos/l4d2.webp" controls muted loop playsinline preload="none"></video></div>
+  <div class="kit-grupo rev"><figure><img src="juegos/l4d2/comun.webp" alt="" loading="lazy"><figcaption>Comunes</figcaption></figure><figure><img src="juegos/l4d2/horda.webp" alt="" loading="lazy"><figcaption>Horda</figcaption></figure><figure><img src="juegos/l4d2/hunter.webp" alt="" loading="lazy"><figcaption>Hunter</figcaption></figure><figure><img src="juegos/l4d2/smoker.webp" alt="" loading="lazy"><figcaption>Smoker</figcaption></figure><figure><img src="juegos/l4d2/boomer.webp" alt="" loading="lazy"><figcaption>Boomer</figcaption></figure><figure><img src="juegos/l4d2/spitter.webp" alt="" loading="lazy"><figcaption>Spitter</figcaption></figure><figure><img src="juegos/l4d2/jockey.webp" alt="" loading="lazy"><figcaption>Jockey</figcaption></figure><figure><img src="juegos/l4d2/charger.webp" alt="" loading="lazy"><figcaption>Charger</figcaption></figure><figure><img src="juegos/l4d2/tank.webp" alt="" loading="lazy"><figcaption>Tank</figcaption></figure><figure><img src="juegos/l4d2/witch.webp" alt="" loading="lazy"><figcaption>Witch</figcaption></figure></div>
+  <div class="kit-grupo rev"><figure><img src="juegos/l4d2/curar.webp" alt="" loading="lazy"><figcaption>Curar</figcaption></figure><figure><img src="juegos/l4d2/levantar.webp" alt="" loading="lazy"><figcaption>Levantar</figcaption></figure><figure><img src="juegos/l4d2/municion.webp" alt="" loading="lazy"><figcaption>Munición</figcaption></figure><figure><img src="juegos/l4d2/fuego.webp" alt="" loading="lazy"><figcaption>Fuego</figcaption></figure><figure><img src="juegos/l4d2/ceguera.webp" alt="" loading="lazy"><figcaption>Ceguera</figcaption></figure><figure><img src="juegos/l4d2/explosion.webp" alt="" loading="lazy"><figcaption>Explosión</figcaption></figure><figure><img src="juegos/l4d2/congelado.webp" alt="" loading="lazy"><figcaption>Congelar</figcaption></figure><figure><img src="juegos/l4d2/gravedad.webp" alt="" loading="lazy"><figcaption>Gravedad</figcaption></figure><figure><img src="juegos/l4d2/bunny.webp" alt="" loading="lazy"><figcaption>Bunnyhop</figcaption></figure><figure><img src="juegos/l4d2/gnomos.webp" alt="" loading="lazy"><figcaption>Gnomos</figcaption></figure></div>
+  <p class="sub2 rev">Ayudas (curar, botiquín, revivir, M60…), castigos (vómito, fuego, ceguera, terremoto, dificultad Experto…) y divertidas (bunnyhop, zombis voladores, gnomos…). En FREE y en la prueba funcionan 5 eventos; los primeros son los del grupo «🎁 Prueba gratis».</p>
+</div></section>
 
 <section id="todo"><div class="c">
   <h2 class="rev">Todo lo que hace MiBotCholo</h2>
@@ -496,6 +510,17 @@ Toca <b class="p">•••</b> arriba a la derecha → <b>«Abrir en el navegad
 
   // ---- FUNCIONES: filtros con animación; al tocar una tarjeta se abre su explicación ----
   var FX = [
+    ["juegos", "🧟", "Kit listo de Left 4 Dead 2", "Regalos que mandan infectados, ayudas, castigos y divertidas a tu partida. Instala solo el complemento.", "free"],
+    ["juegos", "🎮", "Elemento del juego", "A cada evento le eliges qué pasa dentro del juego, sin asignar teclas.", "free"],
+    ["juegos", "🪧", "Cartel de juego", "Enseña a tu público qué regalo manda qué: cuadrícula, tandas, carrusel o banda, con imágenes y orden por precio.", "free"],
+    ["overlays", "💬", "Subtítulos en vivo", "Lo que dices sale escrito en el directo, con hasta 3 traducciones y banderita. La voz se procesa en tu PC.", "free"],
+    ["overlays", "🧪", "Regalo que se llena", "La imagen de un regalo se llena como un líquido cada vez que te lo mandan.", "free"],
+    ["overlays", "📍", "Posición y vista previa", "Colocas cada overlay con un clic y lo ves antes de ponerlo en tu directo.", "free"],
+    ["regalos", "🖼️", "Regalos en alta calidad", "Imágenes ampliadas con IA y lista al día con TikTok, que se renueva sola.", "free"],
+    ["regalos", "🧪", "Modo simulación", "Prueba tus eventos, overlays y minijuegos sin estar en vivo.", "free"],
+    ["voz", "🎭", "Voces de personajes", "Voces personalizadas de la nube, que se descargan con un botón.", "pro"],
+    ["nube", "🔔", "Avisos en Windows", "Te avisa de versiones nuevas y de tu plan aunque el programa esté cerrado.", "free"],
+    ["nube", "🔌", "Se conecta solo", "Al empezar tu LIVE, el bot se conecta sin que toques nada.", "free"],
     ["voz", "🗣️", "Lee el chat con voz", "Decenas de voces en muchos idiomas. Lee comentarios, regalos y seguidores para que nunca te pierdas nada.", "free"],
     ["voz", "🎙️", "Voz exclusiva CHOLO", "La voz del Cholo, hecha a medida para el bot, con su jerga peruana.", "pro"],
     ["voz", "⭐", "Usuarios especiales", "Tus espectadores favoritos con su propia voz y saludo al entrar.", "free"],
