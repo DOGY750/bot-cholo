@@ -3,14 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MiBotCholo · Descargar</title>
-<meta name="description" content="MiBotCholo: el bot para tu TikTok LIVE. Lee el chat con voz, reacciona a los regalos, overlays para LIVE Studio, pedidos de música y minijuegos.">
+<title>Bot para TikTok LIVE gratis: voz, overlays y minijuegos | MiBotCholo</title>
+<meta name="description" content="Descarga gratis MiBotCholo, el bot para tu TikTok LIVE en Windows: lee el chat con voz, reacciona a los regalos, overlays para LIVE Studio y OBS, pedidos de música y minijuegos.">
+<link rel="canonical" href="https://bot-cholo.pages.dev/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://bot-cholo.pages.dev/"><meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="MiBotCholo · El bot para tu TikTok LIVE">
 <meta property="og:description" content="Lee el chat con voz, reacciona a los regalos, overlays, pedidos de música y minijuegos. Descárgalo gratis.">
-<meta property="og:image" content="cara_lentes.png">
+<meta property="og:image" content="https://bot-cholo.pages.dev/cara_lentes.png">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "MiBotCholo", "applicationCategory": "MultimediaApplication", "operatingSystem": "Windows 10, Windows 11", "description": "Bot para TikTok LIVE: lee el chat con voz, reacciona a los regalos, overlays para LIVE Studio y OBS, pedidos de música y minijuegos.", "url": "https://bot-cholo.pages.dev/", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Es gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, el plan FREE es gratis para siempre. Además, las cuentas nuevas tienen 30 días de prueba PRO con todas las funciones (con los límites de FREE: 5 eventos por kit, 5 stickers, 2 kits y 2 usuarios especiales)."}}, {"@type": "Question", "name": "¿Qué necesito?", "acceptedAnswer": {"@type": "Answer", "text": "Una PC con Windows 10 u 11 de 64 bits, internet y tu cuenta de TikTok. Para usar overlays, TikTok LIVE Studio u OBS."}}, {"@type": "Question", "name": "¿Cómo pago PRO?", "acceptedAnswer": {"@type": "Answer", "text": "Desde la pestaña «Pagos» del programa, con Yape o PayPal. Es un pago único por el periodo que elijas (1 mes, 3 meses o 1 año), sin cobros automáticos: cuando termine, si quieres seguir, vuelves a pagar tú. Se activa al instante, sin reiniciar."}}, {"@type": "Question", "name": "¿Pierdo mis eventos si cambio de PC?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todo se guarda en tu nube: inicias sesión en otra PC y aparece todo igual."}}, {"@type": "Question", "name": "¿Cómo me entero de las actualizaciones?", "acceptedAnswer": {"@type": "Answer", "text": "El programa te avisa solo cuando hay una versión nueva, con un botón para descargarla."}}, {"@type": "Question", "name": "¿Funciona con TikTok LIVE Studio y OBS?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Los overlays (alertas, objetivo, chat, espectadores y más) son enlaces que pegas como fuente «Navegador» en TikTok LIVE Studio u OBS."}}, {"@type": "Question", "name": "¿Cómo hago que el bot lea el chat de mi TikTok LIVE con voz?", "acceptedAnswer": {"@type": "Answer", "text": "Descargas e instalas MiBotCholo, conectas tu cuenta de TikTok, y el bot lee en voz alta los comentarios de tu directo."}}, {"@type": "Question", "name": "¿Cómo funcionan los pedidos de música en el directo?", "acceptedAnswer": {"@type": "Answer", "text": "Tu público pide canciones desde el chat con el comando !play y el bot las pone en tu directo. Al entrar a «Pedidos de música» el programa te muestra los requisitos."}}, {"@type": "Question", "name": "¿Por qué Windows muestra un aviso azul al abrir el instalador?", "acceptedAnswer": {"@type": "Answer", "text": "Es el aviso de SmartScreen, que sale con programas nuevos o poco descargados. Pulsa «Más información» y luego «Ejecutar de todas formas». Puedes comprobar que el archivo es el original comparando su SHA-256 con el que sale bajo el botón de descarga."}}]}]}</script>
 <style>
 :root{--fondo:#fff8f0;--fondo2:#ffffff;--texto:#2a1a12;--sub:#6b5546;--borde:#f0e0d0;--rojo:#e0312b;--verde:#159a54;--amarillo:#f5b800;
       --azul:#2563eb;--magenta:#c2187a;--boton:#e0312b;--boton2:#b8221d;--sombra:0 10px 30px rgba(120,60,20,.12)}
@@ -250,7 +254,7 @@ Toca <b class="p">•••</b> arriba a la derecha → <b>«Abrir en el navegad
       <div class="sello">🎁 Prueba PRO gratis por 30 días</div>
     </div>
     <div class="cholo" id="cholo" title="¡Tócame!">
-      <div class="cuerpo" id="cuerpo"><img id="cara" src="cara_lentes.webp" alt="El Cholo, mascota de MiBotCholo"></div>
+      <div class="cuerpo" id="cuerpo"><img id="cara" src="cara_lentes.png" alt="El Cholo, mascota de MiBotCholo"></div>
       <div class="burbuja" id="burbuja">¡Habla, causa! 🦙</div>
       <div class="pista">👆 Tócalo</div>
     </div>
@@ -258,8 +262,8 @@ Toca <b class="p">•••</b> arriba a la derecha → <b>«Abrir en el navegad
 </div>
 
 <section id="funciones"><div class="c">
-  <img class="st" src="cara_picara.webp" alt="" style="--t:84px;--r:-14deg;top:10px;left:-30px">
-  <img class="st" src="cara_canta.webp" alt="" style="--t:76px;--r:12deg;top:40px;right:-24px">
+  <img class="st" src="cara_picara.png" alt="" style="--t:84px;--r:-14deg;top:10px;left:-30px">
+  <img class="st" src="cara_canta.png" alt="" style="--t:76px;--r:12deg;top:40px;right:-24px">
   <h2 class="rev">Todo lo que tu directo necesita</h2>
   <p class="sub2 rev">Conecta tu cuenta de TikTok y el bot reacciona en vivo. Todo se guarda en tu nube: lo usas igual en cualquier PC.</p>
   <div class="rejilla">
@@ -273,7 +277,7 @@ Toca <b class="p">•••</b> arriba a la derecha → <b>«Abrir en el navegad
 </div></section>
 
 <section id="minijuegos"><div class="c">
-  <img class="st" src="cara_feliz.webp" alt="" style="--t:78px;--r:-12deg;top:0;right:-18px">
+  <img class="st" src="cara_feliz.png" alt="" style="--t:78px;--r:-12deg;top:0;right:-18px">
   <h2 class="rev">Minijuegos que se juegan con regalos</h2>
   <p class="sub2 rev">Tus espectadores entran con un tap tap o un regalo y juegan en tu pantalla. Mientras más grande el regalo, más épico el efecto.</p>
   <div class="mj-trailer rev"><video id="mjTrailer" src="juegos/trailer.mp4" poster="juegos/trailer.jpg" preload="metadata" playsinline controls></video>
@@ -314,18 +318,18 @@ Toca <b class="p">•••</b> arriba a la derecha → <b>«Abrir en el navegad
       <div class="vivo"><span>🎙️ Voz CHOLO</span><span>⚡ Reacciona al instante</span><span>🎉 Overlays animados</span><span>🏔️ Hecho en Perú</span></div>
       <p class="sub2" style="margin-top:22px;margin-bottom:6px"><b>¿Cuál es tu Cholo?</b> Elige su cara 👇</p>
       <div class="caras" id="caras">
-        <button data-c="cara_lentes.webp" class="sel" title="Con lentes"><img src="cara_lentes.webp" alt="Cholo con lentes"></button>
-        <button data-c="cara_feliz.webp" title="Feliz"><img src="cara_feliz.webp" alt="Cholo feliz"></button>
-        <button data-c="cara_picara.webp" title="Pícaro"><img src="cara_picara.webp" alt="Cholo pícaro"></button>
-        <button data-c="cara_tranqui.webp" title="Tranqui"><img src="cara_tranqui.webp" alt="Cholo tranquilo"></button>
-        <button data-c="cara_canta.webp" title="Cantando"><img src="cara_canta.webp" alt="Cholo cantando"></button>
+        <button data-c="cara_lentes.png" class="sel" title="Con lentes"><img src="cara_lentes.png" alt="Cholo con lentes"></button>
+        <button data-c="cara_feliz.png" title="Feliz"><img src="cara_feliz.png" alt="Cholo feliz"></button>
+        <button data-c="cara_picara.png" title="Pícaro"><img src="cara_picara.png" alt="Cholo pícaro"></button>
+        <button data-c="cara_tranqui.png" title="Tranqui"><img src="cara_tranqui.png" alt="Cholo tranquilo"></button>
+        <button data-c="cara_canta.png" title="Cantando"><img src="cara_canta.png" alt="Cholo cantando"></button>
       </div>
     </div>
   </div>
 </div></section>
 
 <section id="planes"><div class="c">
-  <img class="st" src="cara_tranqui.webp" alt="" style="--t:80px;--r:10deg;top:20px;left:-20px">
+  <img class="st" src="cara_tranqui.png" alt="" style="--t:80px;--r:10deg;top:20px;left:-20px">
   <h2 class="rev">Elige tu plan</h2>
   <p class="sub2 rev">Empieza gratis. Pagas con Yape o PayPal desde el mismo programa y se activa al instante.</p>
   <div class="planes">
@@ -333,7 +337,7 @@ Toca <b class="p">•••</b> arriba a la derecha → <b>«Abrir en el navegad
       <li>Lectura del chat con voz</li><li>2 kits con 5 eventos activos cada uno · 5 stickers</li><li>2 usuarios especiales</li><li>Alertas de video, Tops, Objetivo, Fuegos y Carrusel</li><li>1 minijuego al día, sorteado</li><li>Pedidos de música 1 día por semana</li>
       <li class="no">Voz CHOLO</li><li class="no">Subtítulos y «Regalo que se llena»</li></ul>
       <div class="bp"><a class="b-free descargar-js" href="https://github.com/DOGY750/bot-cholo/releases/latest">⬇ Descargar gratis</a><small>Gratis para siempre</small></div></div>
-    <div class="plan super rev"><span class="tag"><img src="cara_lentes.webp" alt="">Todo incluido</span><h3>PRO</h3><p class="q">La experiencia completa</p>
+    <div class="plan super rev"><span class="tag"><img src="cara_lentes.png" alt="">Todo incluido</span><h3>PRO</h3><p class="q">La experiencia completa</p>
       <p class="precio"><b>S/ 17</b> al mes con Yape<br><small>o US$ 5.50 con PayPal · 3 meses S/ 45 (US$ 14) · 1 año S/ 150 (US$ 47)</small></p><ul>
       <li>Eventos y stickers ilimitados</li><li>Kits y usuarios especiales ilimitados</li><li>Varios kits activos a la vez</li><li>Minijuegos</li><li>Voz CHOLO</li>
       <li>Jarra, Cañón, Temporizador, Subtítulos y «Regalo que se llena»</li><li>Pedidos de música</li><li>Archivos de hasta 1 GB</li><li>Soporte prioritario</li></ul>
@@ -357,18 +361,22 @@ Toca <b class="p">•••</b> arriba a la derecha → <b>«Abrir en el navegad
 </div></section>
 
 <section id="preguntas"><div class="c">
-  <img class="st" src="cara_feliz.webp" alt="" style="--t:78px;--r:-10deg;top:10px;right:-10px">
+  <img class="st" src="cara_feliz.png" alt="" style="--t:78px;--r:-10deg;top:10px;right:-10px">
   <h2 class="rev">Preguntas frecuentes</h2>
   <details><summary>¿Es gratis?</summary><p>Sí, el plan FREE es gratis para siempre. Además, las cuentas nuevas tienen 30 días de prueba PRO con todas las funciones (con los límites de FREE: 5 eventos por kit, 5 stickers, 2 kits y 2 usuarios especiales).</p></details>
   <details><summary>¿Qué necesito?</summary><p>Una PC con Windows 10 u 11 de 64 bits, internet y tu cuenta de TikTok. Para usar overlays, TikTok LIVE Studio u OBS.</p></details>
   <details><summary>¿Cómo pago PRO?</summary><p>Desde la pestaña «Pagos» del programa, con Yape o PayPal. Es un pago único por el periodo que elijas (1 mes, 3 meses o 1 año), sin cobros automáticos: cuando termine, si quieres seguir, vuelves a pagar tú. Se activa al instante, sin reiniciar.</p></details>
   <details><summary>¿Pierdo mis eventos si cambio de PC?</summary><p>No. Todo se guarda en tu nube: inicias sesión en otra PC y aparece todo igual.</p></details>
   <details><summary>¿Cómo me entero de las actualizaciones?</summary><p>El programa te avisa solo cuando hay una versión nueva, con un botón para descargarla.</p></details>
+  <details><summary>¿Funciona con TikTok LIVE Studio y OBS?</summary><p>Sí. Los overlays (alertas, objetivo, chat, espectadores y más) son enlaces que pegas como fuente «Navegador» en TikTok LIVE Studio u OBS.</p></details>
+  <details><summary>¿Cómo hago que el bot lea el chat de mi TikTok LIVE con voz?</summary><p>Descargas e instalas MiBotCholo, conectas tu cuenta de TikTok, y el bot lee en voz alta los comentarios de tu directo.</p></details>
+  <details><summary>¿Cómo funcionan los pedidos de música en el directo?</summary><p>Tu público pide canciones desde el chat con el comando !play y el bot las pone en tu directo. Al entrar a «Pedidos de música» el programa te muestra los requisitos.</p></details>
+  <details><summary>¿Por qué Windows muestra un aviso azul al abrir el instalador?</summary><p>Es el aviso de SmartScreen, que sale con programas nuevos o poco descargados. Pulsa «Más información» y luego «Ejecutar de todas formas». Puedes comprobar que el archivo es el original comparando su SHA-256 con el que sale bajo el botón de descarga.</p></details>
 </div></section>
 
 <div class="c final">
-  <img class="st" src="cara_lentes.webp" alt="" style="--t:96px;--r:-8deg;top:10px;left:8%">
-  <img class="st" src="cara_canta.webp" alt="" style="--t:86px;--r:9deg;top:30px;right:8%">
+  <img class="st" src="cara_lentes.png" alt="" style="--t:96px;--r:-8deg;top:10px;left:8%">
+  <img class="st" src="cara_canta.png" alt="" style="--t:86px;--r:9deg;top:30px;right:8%">
   <h2 class="rev">¿Listo para darle vida a tu directo?</h2>
   <p class="sub2 rev">Descárgalo gratis y prueba PRO por 30 días.</p>
   <a class="btn descargar-js" href="https://github.com/DOGY750/bot-cholo/releases/latest">
@@ -404,10 +412,14 @@ Toca <b class="p">•••</b> arriba a la derecha → <b>«Abrir en el navegad
       if (!j) return;
       var a = (j.assets || []).find(function (x) { return /\.exe$/i.test(x.name); });
       if (!a) return;
+      // solo se acepta un enlace de descarga que sea de NUESTRO repositorio en GitHub (si no, los botones se quedan como están)
+      if (String(a.browser_download_url).indexOf("https://github.com/DOGY750/bot-cholo/releases/download/") !== 0) return;
       document.querySelectorAll(".descargar-js").forEach(function (el) { el.href = a.browser_download_url; });
-      var v = String(j.tag_name || "").replace(/^v/i, ""), mb = Math.round(a.size / 1048576);
+      var v = String(j.tag_name || "").replace(/^v/i, "").replace(/[^0-9.]/g, ""), mb = Math.round(a.size / 1048576);
+      var h = (String(j.body || "").match(/SHA-256:\s*([0-9a-f]{64})/i) || [])[1];
       var f = j.published_at ? new Date(j.published_at).toLocaleDateString("es-PE", { day: "numeric", month: "long", year: "numeric" }) : "";
       $("#info").innerHTML = "Versión <b>" + v + "</b> · " + mb + " MB · Windows 10 y 11 (64 bits) · gratis" + (f ? "<br>Publicada el " + f : "");
+      if (h) { var hs = document.createElement("small"); hs.style.cssText = "display:block;margin-top:6px;word-break:break-all;opacity:.75"; hs.textContent = "SHA-256 del instalador: " + h.toLowerCase(); $("#info").appendChild(hs); }
     }).catch(function () {});
 
   // ---- confeti con los colores del chullo ----
@@ -431,7 +443,7 @@ Toca <b class="p">•••</b> arriba a la derecha → <b>«Abrir en el navegad
   }
 
   // ---- el Cholo: cambia de cara y de frase al tocarlo, y se inclina siguiendo el puntero ----
-  var caras = ["cara_lentes.webp", "cara_feliz.webp", "cara_picara.webp", "cara_tranqui.webp", "cara_canta.webp"];
+  var caras = ["cara_lentes.png", "cara_feliz.png", "cara_picara.png", "cara_tranqui.png", "cara_canta.png"];
   var frases = ["¡Habla, causa! 🦙", "¿Ya lo instalaste o qué? 😎", "Manda tu regalo, pe 🎁", "¡Tu live va a estar bacán! 🔥",
                 "Yo leo tu chat, tú tranqui 🗣️", "¿Una canción con !play? 🎵", "¡Vamos con todo, compadre! 💪", "Prueba PRO gratis 30 días 🎉"];
   var img = $("#cara"), burb = $("#burbuja"), cuerpo = $("#cuerpo"), hero = $("#cholo"), ic = 0, ifr = 0;
