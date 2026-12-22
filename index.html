@@ -42,6 +42,12 @@ h1 span{background:linear-gradient(90deg,var(--rojo),var(--magenta),var(--azul))
 .btn svg{width:24px;height:24px}
 .info{margin-top:14px;font-size:14px;color:var(--sub)}
 .info b{color:var(--texto)}
+.compat{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;font-size:13px;color:var(--sub)}
+.compat b{background:var(--fondo2);border:1px solid var(--borde);color:var(--texto);font-weight:700;padding:4px 12px;border-radius:999px}
+.novedades{margin-top:14px;font-size:14px}
+.novedades button{background:none;border:0;padding:0;font:inherit;font-weight:800;color:var(--texto);cursor:pointer;text-decoration:underline dotted}
+.novedades pre{white-space:pre-wrap;word-break:break-word;font:inherit;margin:8px 0 0;padding:12px 14px;background:var(--fondo2);border:1px solid var(--borde);border-radius:12px;color:var(--sub);max-height:220px;overflow:auto}
+.contador{margin-top:12px;font-size:14px;color:var(--sub)}.contador b{color:var(--texto);font-size:18px}.contador small{display:block;opacity:.8}
 .sello{display:inline-block;margin-top:18px;background:#7c3aed;color:#fff;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px}
 .cholo{position:relative;justify-self:center;width:min(360px,74vw);aspect-ratio:1/1.04;perspective:900px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .cholo .cuerpo{width:100%;height:100%;transition:transform .15s ease-out;transform-style:preserve-3d}
@@ -251,6 +257,9 @@ Toca <b class="p">•••</b> arriba a la derecha → <b>«Abrir en el navegad
         Descargar MiBotCholo
       </a>
       <div class="info" id="info">Para Windows 10 y 11 (64 bits) · gratis</div>
+      <div class="compat"><span>Compatible con</span><b>TikTok LIVE</b><b>TikTok LIVE Studio</b><b>OBS Studio</b></div>
+      <div class="novedades" id="nov" hidden><button type="button" id="novBtn" aria-expanded="false" aria-controls="novTxt">✨ Novedades de esta versión</button><pre id="novTxt" hidden></pre></div>
+      <div class="contador" id="cuenta" hidden>⬇️ <b id="cuentaN">0</b> descargas del instalador<small>Suma de todas las versiones publicadas en GitHub; no equivale a instalaciones completadas.</small></div>
       <div class="sello">🎁 Prueba PRO gratis por 30 días</div>
     </div>
     <div class="cholo" id="cholo" title="¡Tócame!">
@@ -420,6 +429,19 @@ Toca <b class="p">•••</b> arriba a la derecha → <b>«Abrir en el navegad
       var f = j.published_at ? new Date(j.published_at).toLocaleDateString("es-PE", { day: "numeric", month: "long", year: "numeric" }) : "";
       $("#info").innerHTML = "Versión <b>" + v + "</b> · " + mb + " MB · Windows 10 y 11 (64 bits) · gratis" + (f ? "<br>Publicada el " + f : "");
       if (h) { var hs = document.createElement("small"); hs.style.cssText = "display:block;margin-top:6px;word-break:break-all;opacity:.75"; hs.textContent = "SHA-256 del instalador: " + h.toLowerCase(); $("#info").appendChild(hs); }
+      // novedades: el texto del release hasta la línea del SHA-256 (se pinta como texto, nunca como HTML)
+      var nt = String(j.body || "").split(/\n\s*SHA-256/i)[0].replace(/[*_`#>]+/g, "").trim().slice(0, 1500);
+      if (nt) { $("#novTxt").textContent = nt; $("#nov").hidden = false; }
+    }).catch(function () {});
+  $("#novBtn").addEventListener("click", function () { var t = $("#novTxt"); t.hidden = !t.hidden; this.setAttribute("aria-expanded", String(!t.hidden)); });
+
+  // ---- contador de descargas: suma de las descargas del instalador en todas las versiones (dato público de GitHub; si falla, no se muestra) ----
+  fetch("https://api.github.com/repos/DOGY750/bot-cholo/releases?per_page=100", { headers: { Accept: "application/vnd.github+json" } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (l) {
+      if (!Array.isArray(l)) return;
+      var n = 0; l.forEach(function (r) { (r.assets || []).forEach(function (a) { if (/\.exe$/i.test(a.name)) n += Number(a.download_count) || 0; }); });
+      if (n > 0) { $("#cuentaN").textContent = n.toLocaleString("es-PE"); $("#cuenta").hidden = false; }
     }).catch(function () {});
 
   // ---- confeti con los colores del chullo ----
